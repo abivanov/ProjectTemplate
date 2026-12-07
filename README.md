@@ -1,0 +1,2 @@
+# ProjectTemplate
+Latex Project Template
