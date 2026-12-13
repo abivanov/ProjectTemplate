@@ -26,15 +26,21 @@
 %\setmainfont{FreeSerif}
 %\setsansfont{FreeSans}
 %\setmonofont{FreeMono}
+
+%---- Font setup (pdfLaTeX) ----%
+\usepackage[T1]{fontenc}           % 8-bit encoding, proper hyphenation
+\usepackage[sfdefault,scale=0.95]{plex-sans}  % IBM Plex Sans
+\renewcommand{\familydefault}{\sfdefault}     % Sans-serif as document default
+
 \usepackage{afterpage}
 \usepackage{fancyhdr}
 \usepackage[unicode=true, colorlinks=true, linkcolor=black]{hyperref}
 \usepackage[bottom=3.75cm,left=2.65cm,right=2.65cm,head=0.5cm]{geometry}
 \usepackage{multicol}
 \usepackage{array}
-\usepackage{palatino}
 \usepackage{float}
-\usepackage{times}
+\usepackage{newtxmath}             % Times-style math fonts
+\usepackage[final]{microtype}      % Microtypographic refinements
 \usepackage{booktabs}
 \usepackage{url}
 \usepackage{eurosym}
@@ -45,6 +51,13 @@
 %\usepackage{color}
 %\usepackage{colortbl}
 \usepackage[table,xcdraw]{xcolor}
+\usepackage{titlesec}
+
+%---- TII Branding ----%
+\definecolor{TIIpurple}{HTML}{6501FF}
+\titleformat{\section}{\normalfont\Large\bfseries\color{TIIpurple}}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{TIIpurple}}{\thesubsection}{1em}{}
+
 \usepackage{lastpage}
 \usepackage{listings}
 \usepackage[absolute]{textpos}
@@ -92,14 +105,15 @@
 \providecommand{\unit}[1]{\, \mathrm{#1}}
 
 
-% Get rid of the annoying warning message.
-\setlength{\headheight}{52pt}
+% Headheight sized for header logo (TII.jpg at 4cm width ≈ 63pt tall + padding)
+\setlength{\headheight}{68pt}
+\addtolength{\topmargin}{-16pt}
 % \includegraphics[width=3.5cm]{logos/skoltech_logo}
 %---- Define the headers and footers ----%
 \setlength{\headwidth}{\textwidth}
 \fancyhead[LO,RE]{
    \begin{tabular}{lr}
-      \includegraphics[width=4cm]{logos/skoltech_logo} \\
+      \includegraphics[width=4cm]{logos/TII} \\
   \end{tabular}}
 
 \setlength{\headsep}{5mm}
@@ -133,11 +147,11 @@
 
     %left column
     {   \includegraphics[width=6.5cm]{images/logos/project_logo_generic}
-        \vspace*{0.1\textwidth}
-        \hrule \vspace{2mm} Prepared by:\vspace{4mm}\\ \textsc{\@author} \vspace{16mm}
-        \hrule \vspace{2mm} Checked by:\vspace{4mm}\\ \textsc{\@checkedBy} \vspace{16mm}
-        \hrule \vspace{2mm} Approved by:\vspace{4mm}\\ \textsc{\@approvedBy} \vspace{16mm}
-        \hrule \vspace{10mm} \begin{center} Space Center\\ Skoltech\\ Moscow\\ Russia\\ $\bullet$\\ \today\\ \end{center}
+        \vspace*{12mm plus 3mm minus 2mm}
+        \hrule \vspace{2mm} Prepared by:\vspace{4mm}\\ \textsc{\@author} \vspace{14mm plus 2mm minus 2mm}
+        \hrule \vspace{2mm} Checked by:\vspace{4mm}\\ \textsc{\@checkedBy} \vspace{14mm plus 2mm minus 2mm}
+        \hrule \vspace{2mm} Approved by:\vspace{4mm}\\ \textsc{\@approvedBy} \vspace{14mm plus 2mm minus 2mm}
+        \hrule \vspace{8mm plus 2mm minus 1mm} \begin{center} Space Center\\ Skoltech\\ Moscow\\ Russia\\ $\bullet$\\ \today\\ \end{center}
     }
     %right column
     {   \columnbreak{ \Large \textbf{\@projectPhase}} \vspace{12mm}\\
@@ -147,7 +161,7 @@
         \large{ \@projectType} \vspace{20mm}\\
         \hfill\includegraphics[width=7cm]{images/logos/planet_Logo}
         \vfill
-        \hfill\includegraphics[width=4cm]{images/logos/skoltech_logo}
+        \hfill\includegraphics[width=4cm]{images/logos/TII}
     }
     \end{multicols}
     \clearpage
