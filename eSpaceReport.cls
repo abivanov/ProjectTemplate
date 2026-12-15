@@ -78,7 +78,13 @@
 %\usepackage{epstopdf}
 \usepackage[final]{pdfpages}
 \usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{xltabular}
 \usepackage[acronym]{glossaries}
+
+%---- Table styling for requirements tables ----%
+\definecolor{TIIpurpleLight}{HTML}{F0E6FF}
+\newcommand{\reqtableheader}[1]{\cellcolor{TIIpurple}\textcolor{white}{\textbf{#1}}}
 
 %---- Set automatic path for figures ----%
 \graphicspath{{images/}{../images/}}
